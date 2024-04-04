@@ -12,18 +12,23 @@ export class MyportalComponent implements OnInit {
   userResponse:any={}
   addressResponse:any={}
   hasAddress:any=false;
+  isLoader=false;
   constructor(private router:Router, private route:ActivatedRoute, private userService:UserserviceService){}
 
   ngOnInit(): void {
       if(localStorage.getItem("userLogin")!='true'){
         this.router.navigate(['/login'])
       }else{
+        this.isLoader=true;
         this.userService.getUserDetails().subscribe((m:any)=>{
-          this.userResponse=m.Data;
+          setTimeout(()=>{                           
+            this.isLoader=false;
+            this.userResponse=m.Data;
           if(this.userResponse.Address){
             this.hasAddress=true;
             this.addressResponse=this.userResponse.Address;
           }
+            }, 1000);
         })
       }
   }

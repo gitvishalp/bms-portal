@@ -1,0 +1,48 @@
+<app-header></app-header>
+<div class="contain">
+    <div class="my-content">
+      <app-loader *ngIf="isLoader"></app-loader>
+        <div class="form">
+            <h3>Open New Account</h3><hr>
+            <div class="fail">
+                <p>{{Message}}</p>
+              </div>
+            <form #openAccountForm="ngForm" (ngSubmit)="openAccount(openAccountForm.value)">
+                <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">ACCOUNT TYPE</span>
+                <select class="form-select" aria-label="Default select example" aria-describedby="basic-addon1"  name="AccountType" [ngModel]="AccountType" required="true" ngModel>
+                    <option value="PERSONAL" selected>PERSONAL ACCOUNT</option>
+                    <option value="BUSSINES">BUSINESS ACCOUNT</option>
+                  </select>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">FIRST NAME</span>
+                    <input type="text" class="form-control" aria-label="FirstName" name="FirstName" aria-describedby="basic-addon1" [ngModel]="userResponse.FirstName" readonly ngModel>
+                  </div> 
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">LAST NAME</span>
+                    <input type="text" class="form-control" aria-label="FirstName" name="LastName" aria-describedby="basic-addon1" [ngModel]="userResponse.LastName" readonly ngModel>
+                </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">PHONE NUMBER</span>
+                    <input type="text" class="form-control" aria-label="FirstName" name="PhoneNumber" aria-describedby="basic-addon1" [ngModel]="userResponse.PhoneNumber" readonly ngModel>
+                  </div>
+                  <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">EMAIL</span>
+                    <input type="text" class="form-control" aria-label="FirstName" name="Email" aria-describedby="basic-addon1" [ngModel]="userResponse.EmailAddress" readonly ngModel>
+                  </div> 
+                  <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">DOB</span>
+                    <input type="text" class="form-control" aria-label="FirstName" name="DOB" aria-describedby="basic-addon1" [ngModel]="userResponse.DOB" readonly ngModel>
+                  </div> 
+                  <div class="input-group mb-3">
+                  <span class="input-group-text" id="basic-addon1">COUNTRY</span>
+                  <input type="text" class="form-control" aria-label="FirstName" name="Country" aria-describedby="basic-addon1" [ngModel]="userResponse.Country" readonly ngModel>
+                  </div>
+                  <div class="buton">
+                    <input type="submit" value="Next">
+                  </div>
+            </form>
+            </div>
+        </div>
+</div>

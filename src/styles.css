@@ -36,7 +36,7 @@
 .key{
     width: 40%;
     color: #0593BC;
-    background-color: #dbdbd9
+    background-color: #dbdbd9;
 }
 .value{
     background-color: #ECECEB;
@@ -84,3 +84,9 @@
     }
 }
 
+.msg{
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+    background-color: #dbdbd9;
+}

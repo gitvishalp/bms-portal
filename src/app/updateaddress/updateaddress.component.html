@@ -1,6 +1,7 @@
 <app-header></app-header>
 <div class="contain">
 <div class="content">
+  <app-loader *ngIf="isLoader"></app-loader>
     <h3>Update Address</h3><hr>
     <div [ngClass]="response.Status==200?'success':'fail'">
         <p>{{Message}}</p>

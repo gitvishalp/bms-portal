@@ -13,6 +13,7 @@ export class SignupformComponent implements OnInit {
   country:any='INDIA'
   response:any={}
   Message:any='';
+  isLoader=false;
   constructor(private router:Router, private route:ActivatedRoute,private userService:UserserviceService){
   }
 
@@ -23,14 +24,21 @@ export class SignupformComponent implements OnInit {
   }
 
   signup(formData:{}){
+    this.isLoader=true;
      console.log(formData);
      this.userService.signup(formData).subscribe(m=>{
       this.response=m;
       if(this.response.Status==200){
-         this.Message=this.response.Message;
+        setTimeout(()=>{                           
+          this.isLoader=false;
+          this.Message=this.response.Message;
+          }, 1000);
          this.router.navigate(['/login'])
       }else{
-        this.Message=this.response.Message;
+        setTimeout(()=>{                           
+          this.isLoader=false;
+          this.Message=this.response.Message;
+          }, 1000);
       }
      })
   }

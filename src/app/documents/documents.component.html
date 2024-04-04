@@ -1,0 +1,19 @@
+<app-header></app-header>
+<div class="contain">
+<div class="main-content">
+<div class="my-accounts">
+    <app-loader *ngIf="isLoader"></app-loader>
+    <div class="head">
+        <h3>Documents</h3>
+        <button *ngIf="zero" class="btn" (click)="uploadDocuments()">Upload Documents</button>
+    </div><hr>
+    <div class='msg' *ngIf="zero">
+        <p>{{Message}}</p>
+      </div> 
+    <div class="accounts-list" *ngFor="let im of imageData">
+        <img class="docs" [src]="im" height="100" width="100">
+        <span>{{imageData.indexOf(im)==0?'Picture':imageData.indexOf(im)==1?'Signature':'ID proof'}}</span>
+    </div>
+</div>
+</div>
+</div>

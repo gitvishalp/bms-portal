@@ -10,6 +10,7 @@ export class UserserviceService {
   constructor(private http: HttpClient) { }
   response: any = {}
   apiUrl: String = 'http://localhost:8080/v1/user'
+  accountApiUrl:String = 'http://localhost:8081/v1/account'
   IpAddress: any = ''
 
   getIp() {
@@ -56,5 +57,32 @@ export class UserserviceService {
   updateAddress(formData:{}){
     const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
     return this.http.post(this.apiUrl+'/update-address',formData,{headers:header})
+  }
+
+  ////Account Response/////////////
+  
+  getAllAccounts(){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.get(this.accountApiUrl+'/accounts',{headers:header})
+  }
+  openAccount(formData:{}){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.post(this.accountApiUrl+'/open-account',formData,{headers:header});
+  }
+  uploadDocuments(formData:{},a:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.post(this.accountApiUrl+'/upload-document?a='+a,formData,{headers:header})
+  }
+  activateAccount(accountId:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.get(this.accountApiUrl+'/activate?a='+accountId,{headers:header});
+  }
+  deactivateAccount(accountId:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.delete(this.accountApiUrl+'/deactivate?a='+accountId,{headers:header});
+  }
+  getDocuments(accountId:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.get(this.accountApiUrl+'/documents?a='+accountId,{headers:header});
   }
 }

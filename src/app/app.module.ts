@@ -20,6 +20,10 @@ import { AccountsComponent } from './accounts/accounts.component';
 import { ServicesComponent } from './services/services.component';
 import { CardsComponent } from './cards/cards.component';
 import { TransactionsComponent } from './transactions/transactions.component';
+import { OpenaccountComponent } from './openaccount/openaccount.component';
+import { UploadDocumentComponent } from './upload-document/upload-document.component';
+import { DocumentsComponent } from './documents/documents.component';
+import { LoaderComponent } from './loader/loader.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +42,11 @@ import { TransactionsComponent } from './transactions/transactions.component';
     AccountsComponent,
     ServicesComponent,
     CardsComponent,
-    TransactionsComponent
+    TransactionsComponent,
+    OpenaccountComponent,
+    UploadDocumentComponent,
+    DocumentsComponent,
+    LoaderComponent
   ],
   imports: [
     BrowserModule,

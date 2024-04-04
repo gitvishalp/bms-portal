@@ -12,6 +12,7 @@ export class OtpComponent implements OnInit{
  requestBody:any={}
  otp:String='';
  Message:any=''
+ isLoader=false;
  phoneNumber = this.route.snapshot.queryParamMap.get("PhoneNumber")
   ngOnInit(): void {
     if(this.phoneNumber==null){
@@ -21,6 +22,7 @@ export class OtpComponent implements OnInit{
   constructor(private userService:UserserviceService,private router:Router, private route:ActivatedRoute){}
 
   verifyOtp(formDate:{t1:String,t2:String,t3:String,t4:String}){
+    this.isLoader=true;
     this.otp= this.otp.concat(formDate.t1.toString(),formDate.t2.toString(),formDate.t3.toString(),formDate.t4.toString());
     this.requestBody={PhoneNumber:this.phoneNumber,Otp:this.otp}
     console.log(this.requestBody);
@@ -28,6 +30,9 @@ export class OtpComponent implements OnInit{
         this.response=m;
         this.Message=this.response.Message;
         if(this.response.Status==200){
+          setTimeout(()=>{                           
+            this.isLoader=false
+            }, 1000);
           this.router.navigate(['/signup-form'],{queryParams:{PhoneNumber:this.phoneNumber}})
         }
     })

@@ -1,0 +1,46 @@
+.form{
+    width: 50%;
+    margin-top: 20px;
+    margin-left: 20%;
+}
+.span{
+    color:#0593BC;
+}
+.step{
+    background-color: bisque;
+    color: red;
+    margin-top: 2px;
+}
+.active{
+    background-color: aliceblue;
+    color: #0593BC;
+}
+.completed{
+    background-color: greenyellow;
+    color: green;
+}
+h5{
+    color: #0593BC  ;
+}
+.btn{
+    margin-right: 10px;
+    background-color: #0593BC;
+    color: #fff;
+}
+.ok{
+    background-color: green;
+}
+.nok{
+    background-color: red;
+}
+.sign{
+    margin-top: 30px;
+}
+.buttons{
+    margin: 10px;
+}
+canvas#signaturePadCanvas {
+    border: 2px dashed #0593BC;
+    background-color: #fff;
+  }
+  

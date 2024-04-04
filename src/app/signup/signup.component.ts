@@ -15,17 +15,23 @@ constructor(private router:Router, private userService:UserserviceService ){}
 
 response:any={}
 Message:any=''
+isLoader=false;
   sendOtp(formData:{PhoneNumber:String}){
+    this.isLoader=true;
     console.log(formData);
     this.userService.sendOtp(formData).subscribe(m=>{
       this.response=m;
       if(this.response.Status==200){
-         this.Message="OTP Sent!"
          setTimeout(()=>{                           
+          this.isLoader=false;
+          this.Message="OTP Sent!";                    
+          }, 1000);      
           this.router.navigate(['/otp'],{queryParams:{PhoneNumber:formData.PhoneNumber}});
-        }, 3000);
       }else{
-        this.Message=this.response.Message;
+        setTimeout(()=>{                           
+          this.isLoader=false;
+          this.Message=this.response.Message;
+          }, 1000);  
       }
     })
   }

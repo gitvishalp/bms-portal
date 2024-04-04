@@ -14,6 +14,9 @@ import { AccountsComponent } from './accounts/accounts.component';
 import { ServicesComponent } from './services/services.component';
 import { CardsComponent } from './cards/cards.component';
 import { TransactionsComponent } from './transactions/transactions.component';
+import { OpenaccountComponent } from './openaccount/openaccount.component';
+import { UploadDocumentComponent } from './upload-document/upload-document.component';
+import { DocumentsComponent } from './documents/documents.component';
 
 const routes: Routes = [
   {path:'',redirectTo:'login',pathMatch:'full'},
@@ -30,7 +33,10 @@ const routes: Routes = [
   {path:'accounts',component:AccountsComponent},
   {path:'services', component:ServicesComponent},
   {path:'cards',component:CardsComponent},
-  {path:'transactions',component:TransactionsComponent}
+  {path:'transactions',component:TransactionsComponent},
+  {path:'open-account',component:OpenaccountComponent},
+  {path:'upload-document',component:UploadDocumentComponent},
+  {path:'document',component:DocumentsComponent}
 ];
 
 @NgModule({

@@ -12,6 +12,7 @@ export class UpdateaddressComponent implements OnInit{
   constructor(private router:Router, private route:ActivatedRoute, private userService:UserserviceService){}
   response:any={}
   Message:any=''
+  isLoader=false;
   ngOnInit(): void {
       if(localStorage.getItem("userLogin")!='true'){
         this.router.navigate(['/login'])
@@ -20,11 +21,13 @@ export class UpdateaddressComponent implements OnInit{
 
   updateAddress(formData:{}){
     this.userService.updateAddress(formData).subscribe(m=>{
-    this.response=m;
-    this.Message=this.response.Message;
-    if(this.response.Status==200){
-      this.router.navigate(['/my-portal'])
-    }
+      setTimeout(()=>{                           
+        this.response=m;
+        this.Message=this.response.Message;
+        if(this.response.Status==200){
+          this.router.navigate(['/my-portal'])
+        }
+        }, 1000);
     })
   }
 

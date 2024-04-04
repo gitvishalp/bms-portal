@@ -14,11 +14,11 @@
             <form #loginForm="ngForm" (ngSubmit)="login(loginForm.value)">
                 <div class="input-group mb-3">
                     <span class="input-group-text" id="basic-addon1"><i class="bi bi-phone-fill"></i></span>
-                    <input type="text" class="form-control" placeholder="Phone Number" aria-label="PhoneNumber" aria-describedby="basic-addon1" maxlength="10" name="PhoneNumber" ngModel>
+                    <input type="text" class="form-control" placeholder="Phone Number" aria-label="PhoneNumber" aria-describedby="basic-addon1" maxlength="10" name="PhoneNumber" ngModel required>
                   </div>  
                   <div class="input-group mb-3">
                     <span class="input-group-text" id="basic-addon1"><i class="bi bi-key-fill"></i></span>
-                    <input type="password" class="form-control"  placeholder="Password" aria-label="Password" aria-describedby="basic-addon1" name="Password" ngModel>
+                    <input type="password" class="form-control"  placeholder="Password" aria-label="Password" aria-describedby="basic-addon1" name="Password" ngModel required="true">
                   </div>
                   <div [ngClass]="response.Status==200?'success':'fail'">
                     <p>{{Message}}</p>

@@ -1,0 +1,64 @@
+<app-header></app-header>
+<div class="contain">
+    <div class="my-content">
+      <app-loader *ngIf="isLoader"></app-loader>
+      <div class="container" style="margin-top: 10px;">
+        <div class="row justify-content-center">
+          <div class="col-md-8">
+            <div class="card">
+              <div class="card-header">
+                <h4>Upload Documents</h4>
+              </div>
+              <div class="card-body">
+                <div class="step" *ngFor="let step of steps; let i = index" [ngClass]="{'active': currentStep === i, 'completed': currentStep > i}">
+                  Step {{ i + 1 }}: {{ step.title }}
+                </div><hr>
+                <div class="step-content">
+                  <div class='fail'>
+                    <p>{{Message}}</p>
+                  </div> 
+                  <div *ngIf="currentStep === 0">
+                    <!-- Step 1 content -->
+                    <h5>Step 1: Upload Picture</h5>
+                    <input type="file" (change)="onFileChange($event, 'Picture')" class="form-control-file">
+                    <button class="btn" (click)="nextStep()">Next</button>
+                  </div>
+                  <div *ngIf="currentStep === 1">
+                    <!-- Step 2 content -->
+                    <h5>Step 2: Upload Signature</h5>
+                    <input type="file" (change)="onFileChange($event, 'Signature')" class="form-control-file">
+                    <div class="sign" *ngIf="canvasFile">
+                      <h6>OR CREATE SIGNATURE HERE</h6>
+                      <canvas id="signaturePadCanvas" #signaturePadCanvas></canvas>
+                      <div class="buttons">
+                        <button class="btn ok" (click)="saveSignature()">Save Signature</button>
+                        <button class="btn nok" (click)="clearSignature()">Clear Signature</button>
+                      </div>
+                    </div>
+                    <button class="btn" (click)="nextStep()">Next</button>
+                  </div>
+                  <div *ngIf="currentStep === 2">
+                    <!-- Step 3 content -->
+                    <h5>Step 3: Upload ID Proof</h5>
+                    <input type="file" (change)="onFileChange($event, 'Identity')" class="form-control-file">
+                    <button class="btn" (click)="nextStep()">Next</button>
+                  </div>
+                  <div *ngIf="currentStep === 3">
+                    <!-- Step 4 content -->
+                    <h5>Step 4: Review</h5>
+                    <p>Uploaded Documents:</p>
+                    <ul type="none">
+                      <li *ngFor="let img of base64Files"><img [src]="img" height="100px" width="150px" style="border: 1px solid black;margin-top: 5px;"></li>
+                    </ul>
+                    <button class="btn" (click)="submit()">Submit</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+</div>

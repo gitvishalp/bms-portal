@@ -1,6 +1,53 @@
 <app-header></app-header>
 <div class="contain">
 <div class="main-content">
-<p>accounts works!</p>
+<div class="my-accounts">
+    <div class="head">
+        <h3>My Accounts</h3>
+        <button class="btn" routerLink="/open-account">Open new Account</button>
+    </div><hr>
+    <div class='msg' *ngIf="Zero">
+        <p>{{Message}}</p>
+      </div> 
+      <app-loader *ngIf="isLoader"></app-loader>
+    <div class="accounts-list" *ngFor="let ac of accountsResponse">
+        <div class="title" style="display: flex;">
+            <h6>{{accountsResponse.indexOf(ac)+1}}</h6>
+            <p style="margin-left: auto;margin-right: 0;">CreatedAt: {{ac.CreatedAt}}</p>
+        </div>
+        <div class="my-row" >
+            <div class="my-col key">
+                ACCOUNT NUMBER
+            </div>
+            <div class="my-col value">
+                {{ac.AccountNumber}}
+            </div>
+            <div class="my-col key">
+                ACCOUNT TYPE
+            </div>
+            <div class="my-col value">
+                {{ac.AccountType}}
+            </div>
+        </div>
+        <div class="my-row">
+            <div class="my-col key">
+                 BALANCE
+            </div>
+            <div class="my-col value">
+                &#8377; {{ac.Balance}}.00
+            </div>
+            <div class="my-col key">
+                STATUS
+           </div>
+           <div class="my-col value">
+               <span [ngClass]="ac.IsActive?'active':'not-active'">{{ac.IsActive?'Active':'Not Active'}}</span>
+           </div>
+        </div>
+        <div class="actions">
+            <button class="btn" (click)="viewDocuments(ac.AccountId)">View Documents</button>
+            <button [ngClass]="ac.IsActive?'btn deactive':'btn activate'" (click)="ac.IsActive?deactivateAccount(ac.AccountId):activateAccount(ac.AccountId)">{{ac.IsActive?'Deactivate':'Activate'}}</button>
+        </div>
+        </div>
+</div>
 </div>
 </div>

@@ -1,0 +1,25 @@
+
+.form{
+    width: 50%;
+    margin-top: 20px;
+    margin-left: 20%;
+}
+.input-group-text{
+    width: 150px;
+    background-color: #0593BC;
+    color: #fff;
+}
+input[type="text"]{
+    background-color: #ECECEB;
+}
+.buton{
+    text-align: right;
+}
+input[type="submit"]{
+    background-color: #0593BC;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    width: 150px;
+    height: 40px;
+}
