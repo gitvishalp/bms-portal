@@ -12,6 +12,8 @@ export class LoginComponent implements OnInit{
 loginData:any={}
 response:any={}
 Message:any=''
+isLoader:any=false;
+
 constructor(private router:Router,private route:ActivatedRoute, private userService:UserserviceService){}
 ngOnInit(): void {
     if(localStorage.getItem("userLogin")==='true'){
@@ -20,13 +22,20 @@ ngOnInit(): void {
 }
 
 login(formData:{PhoneNumber:String,Password:String}){
+     this.isLoader=true;
      console.log(formData);
      this.userService.login(formData).subscribe(res=>{
        this.response=res;
        if(this.response.Status==200){
-        this.router.navigate(['/home']);
+        setTimeout(()=>{                           
+          this.isLoader=false;
+          this.router.navigate(['/home']);
+        }, 1000);
        }else{
-        this.Message=this.response.Message;
+        setTimeout(()=>{                           
+          this.isLoader=false;
+          this.Message=this.response.Message;
+        }, 1000);
        }
      })
 }

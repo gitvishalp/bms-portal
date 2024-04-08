@@ -74,19 +74,31 @@ export class UploadDocumentComponent implements OnInit{
       this.convertFilesToBase64();
     }
     if (this.currentStep < this.steps.length - 1) {
+      this.isLoader=true;
+      setTimeout(()=>{                           
+        this.isLoader=false;
+        }, 1000);
       this.currentStep++;
     } else {
+      this.isLoader=true;
+      setTimeout(()=>{                           
+        this.isLoader=false;
+        }, 1000);
       this.submit();
     }
   }
 
   saveSignature() {
     if (this.signaturePad) {
+      this.isLoader=true;
       const signatureImage = this.signaturePad.toDataURL();
       const file = this.dataURLtoFile(signatureImage, 'signature.png');
       this.uploadedDocuments[1]=file;
       console.log(signatureImage); // For testing purposes
       this.canvasClear=false;
+      setTimeout(()=>{                           
+        this.isLoader=false;
+        }, 1000);
     } else {
       console.error('Signature pad not initialized.');
     }

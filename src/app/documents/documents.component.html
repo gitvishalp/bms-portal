@@ -4,7 +4,7 @@
 <div class="my-accounts">
     <app-loader *ngIf="isLoader"></app-loader>
     <div class="head">
-        <h3>Documents</h3>
+        <h3><i class="bi bi-file-earmark-text"></i> Documents</h3>
         <button *ngIf="zero" class="btn" (click)="uploadDocuments()">Upload Documents</button>
     </div><hr>
     <div class='msg' *ngIf="zero">
@@ -13,6 +13,7 @@
     <div class="accounts-list" *ngFor="let im of imageData">
         <img class="docs" [src]="im" height="100" width="100">
         <span>{{imageData.indexOf(im)==0?'Picture':imageData.indexOf(im)==1?'Signature':'ID proof'}}</span>
+        <span style="margin-left:auto;margin-right:0;color:#198754;">Verified <i class="bi bi-check-lg"></i></span>
     </div>
 </div>
 </div>

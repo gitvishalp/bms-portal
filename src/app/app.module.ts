@@ -24,6 +24,8 @@ import { OpenaccountComponent } from './openaccount/openaccount.component';
 import { UploadDocumentComponent } from './upload-document/upload-document.component';
 import { DocumentsComponent } from './documents/documents.component';
 import { LoaderComponent } from './loader/loader.component';
+import { BeneficiaryComponent } from './beneficiary/beneficiary.component';
+import { AddbeneficiaryComponent } from './addbeneficiary/addbeneficiary.component';
 
 @NgModule({
   declarations: [
@@ -46,7 +48,9 @@ import { LoaderComponent } from './loader/loader.component';
     OpenaccountComponent,
     UploadDocumentComponent,
     DocumentsComponent,
-    LoaderComponent
+    LoaderComponent,
+    BeneficiaryComponent,
+    AddbeneficiaryComponent
   ],
   imports: [
     BrowserModule,

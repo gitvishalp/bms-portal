@@ -1,0 +1,77 @@
+
+.key{
+    width: 80%;
+}
+.my-accounts{
+    margin-top: 20px;
+}
+.Beneficiary{
+    margin-top: 2px;
+    background-color: #ffffff;
+    padding: 10px;
+    margin-top: 10px;
+    border:2px solid #A7A8A9;
+    border-radius: 5px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+th{
+    text-align: right;
+    padding: 5px;
+}
+
+.head{
+    display: flex;
+}
+.btn{
+    background-color: #0593BC;
+    color: #fff;
+    margin-left: auto;
+    margin-right: 0;
+}
+.success{
+    background-color: #198754;
+}
+
+.btn:hover{
+    background-color: #02647f;
+    color:#fff;
+}
+.success:hover{
+    background-color: #025d32;
+}
+.actions{
+    margin-top: 5px;
+    text-align: right;
+}
+.actions .btn{
+   margin-left: 5px;
+}
+.title{
+    margin-top: 10px;
+}
+.input{
+    margin-left: 10px;
+}
+.myBeneficiary{
+    margin-top: auto;
+    margin-bottom: 0;
+}
+.propic{
+    border: 1px solid #A7A8A9;
+    padding:10px;
+    font-weight: 500;
+    color: white;
+    border-radius: 50%;
+}
+.green{
+    background-color: #198754;
+}
+.orange{
+    background-color: #bb9302;
+}
+.blue{
+    background-color: #1649ae;
+}
+.voilet{
+    background-color: #700b94;
+}

@@ -1,6 +1,6 @@
 <div class="header">
     <div class="logo">
-      <img src="../assets/logo2.png">
+      <img src="../assets/logo2.png" (click)="refresh()" style="cursor: pointer;">
     </div>
     <div class="nav-bar">
       <ul class="nav">
@@ -14,7 +14,7 @@
           <a class="nav-link" aria-current="page" routerLink="/accounts">Accounts</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" routerLink="/services">Services</a>
+          <a class="nav-link" aria-current="page" routerLink="/beneficiary">Beneficiary</a>
         </li>
         <li class="nav-item logout">
           <button class="nav-link" (click)="Logout()"><i class="bi bi-box-arrow-right"></i>Logout</button>
@@ -44,8 +44,8 @@
     <div class="canvas-item" routerLink="/cards">
       <a><i class="bi bi-credit-card-2-back"></i> CARDS</a>
     </div>
-    <div class="canvas-item" routerLink="/services">
-      <a><i class="bi bi-gear"></i> SERVICES</a>
+    <div class="canvas-item" routerLink="/beneficiary">
+      <a><i class="bi bi-person-add"></i> BENEFICIARY</a>
     </div>
     <button class="lg" (click)="Logout()">Logout</button>
   </div>

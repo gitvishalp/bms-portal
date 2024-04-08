@@ -85,4 +85,30 @@ export class UserserviceService {
     const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
     return this.http.get(this.accountApiUrl+'/documents?a='+accountId,{headers:header});
   }
+  getServices(accountId:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.get(this.accountApiUrl+'/services?a='+accountId,{headers:header})
+  }
+  activateService(accountId:any, ServiceRequest:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.post(this.accountApiUrl+'/services/activate?a='+accountId,ServiceRequest,{headers:header})
+  }
+  deactivateService(accountId:any, ServiceRequest:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.post(this.accountApiUrl+'/services/deactivate?a='+accountId,ServiceRequest,{headers:header})
+  }
+
+  searchBeneficiary(query:any){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.get(this.accountApiUrl+'/search-beneficiary?'+query,{headers:header})
+  }
+
+  getBeneficiary(){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.get(this.accountApiUrl+'/beneficiary',{headers:header})
+  }
+  addBeneficiary(requestBody:{}){
+    const header = new HttpHeaders().set('Authorization',`Bearer ${localStorage.getItem('userToken')}`);
+    return this.http.post(this.accountApiUrl+'/add-beneficiary',requestBody,{headers:header})
+  }
 }

@@ -9,6 +9,7 @@
       </div>
       <div class="col">
     <div class="login-box">
+      <app-loader *ngIf="isLoader"></app-loader>
         <div class="box">
             <h1 style="color:#0593BC;">Login</h1><hr>
             <form #loginForm="ngForm" (ngSubmit)="login(loginForm.value)">

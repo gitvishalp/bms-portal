@@ -29,4 +29,7 @@ Message:any=''
     localStorage.setItem('userToken','none');
     this.router.navigate(['/login'])
   }
+  refresh(){
+    window.location.reload();
+  }
 }

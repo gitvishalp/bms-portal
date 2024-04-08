@@ -28,12 +28,16 @@ export class OtpComponent implements OnInit{
     console.log(this.requestBody);
    this.userService.verifyPhone(this.requestBody).subscribe(m=>{
         this.response=m;
-        this.Message=this.response.Message;
         if(this.response.Status==200){
           setTimeout(()=>{                           
-            this.isLoader=false
+            this.isLoader=false;
+            this.router.navigate(['/signup-form'],{queryParams:{PhoneNumber:this.phoneNumber}})
             }, 1000);
-          this.router.navigate(['/signup-form'],{queryParams:{PhoneNumber:this.phoneNumber}})
+        }else{
+          setTimeout(()=>{                           
+            this.isLoader=false;
+            this.Message=this.response.Message;
+          }, 1000);
         }
     })
   }

@@ -14,6 +14,9 @@ export class AccountsComponent implements OnInit {
   Message:any=''
   Zero:any=false;
   isLoader:any=false;
+  isAccountActive:any=false;
+  selectedAccountId:any=''
+  selectedAccountNumber:any=''
   
   constructor(private router:Router, private route:ActivatedRoute, private userService:UserserviceService){}
 
@@ -37,30 +40,47 @@ export class AccountsComponent implements OnInit {
         })
       }
   }
+  accountActions(isActive:any, accountId:any,accountNumber:any){
+    this.isAccountActive=isActive;
+    this.selectedAccountId=accountId;
+    this.selectedAccountNumber=accountNumber;
+  }
+  clearSelection(){
+    this.isAccountActive='';
+    this.selectedAccountId='';
+    this.selectedAccountNumber=''
+  }
   activateAccount(accountId:any){
       this.userService.activateAccount(accountId).subscribe((m:any)=>{
         if(m.Status===500){
           this.router.navigate(['/upload-document'],{queryParams:{a:accountId}});
         }
         if(m.Status===200){
-           alert('Account Activated!')
+           window.location.reload();
         }
         if(m.Status==404){
            alert(m.Message);
+           window.location.reload();
         }
       })
+      this.clearSelection();
     }
 
     deactivateAccount(accountId:any){
       this.userService.deactivateAccount(accountId).subscribe((m:any)=>{
         if(m.Status==200){
-          alert("Account Deactivated!")
+          window.location.reload();
         }else{
           alert(m.Message);
+          window.location.reload();
         }
       })
+      this.clearSelection();
     }
     viewDocuments(accountId:any){
       this.router.navigate(['/document'],{queryParams:{a:accountId}});
+    }
+    viewServices(accountId:any){
+      this.router.navigate(['/services'],{queryParams:{a:accountId}});
     }
 }

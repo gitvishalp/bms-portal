@@ -3,8 +3,8 @@
 <div class="main-content">
 <div class="my-accounts">
     <div class="head">
-        <h3>My Accounts</h3>
-        <button class="btn" routerLink="/open-account">Open new Account</button>
+        <h3><i class="bi bi-journals"></i> My Accounts</h3>
+        <button class="btn" routerLink="/open-account"><i class="bi bi-journal-plus"></i> Open new Account</button>
     </div><hr>
     <div class='msg' *ngIf="Zero">
         <p>{{Message}}</p>
@@ -44,10 +44,32 @@
            </div>
         </div>
         <div class="actions">
-            <button class="btn" (click)="viewDocuments(ac.AccountId)">View Documents</button>
-            <button [ngClass]="ac.IsActive?'btn deactive':'btn activate'" (click)="ac.IsActive?deactivateAccount(ac.AccountId):activateAccount(ac.AccountId)">{{ac.IsActive?'Deactivate':'Activate'}}</button>
+            <button class="btn" (click)="viewServices(ac.AccountId)"><i class="bi bi-gear-wide-connected"></i> Services</button>
+            <button class="btn" (click)="viewDocuments(ac.AccountId)"><i class="bi bi-file-earmark-text"></i> View Documents</button>
+            <button [ngClass]="ac.IsActive?'btn deactive':'btn activate'" (click)="accountActions(ac.IsActive,ac.AccountId,ac.AccountNumber)" data-bs-toggle="modal" data-bs-target="#exampleModal">{{ac.IsActive?'Deactivate':'Activate'}}</button>
         </div>
         </div>
 </div>
 </div>
 </div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel" style="color:#0593BC">{{isAccountActive?'Deactivate Account!':'Activate Account'}}</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="clearSelection()"></button>
+        </div>
+        <div class="modal-body">
+          <table style="width: 100%;">
+            <tr *ngIf="isAccountActive"><th style="color:#832d01;">Sure, you want to deactivate this account?</th></tr>
+            <tr><th>ACCOUNT NUMBER:</th><td>{{selectedAccountNumber}}</td></tr>
+          </table>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="clearSelection()">Close</button>
+          <button type="button" [ngClass]="isAccountActive?'btn deactive':'btn activate'" data-bs-dismiss="modal" (click)="isAccountActive?deactivateAccount(selectedAccountId):activateAccount(selectedAccountId)">{{isAccountActive?'Deactivate':'Activate'}}</button>
+        </div>
+      </div>
+    </div>
+  </div>

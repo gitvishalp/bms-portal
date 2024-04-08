@@ -1,6 +1,61 @@
 <app-header></app-header>
 <div class="contain">
 <div class="main-content">
-<p>Services works!</p>
+<div class="my-accounts">
+    <div class="head">
+        <h3><i class="bi bi-gear-wide-connected"></i> Services</h3>
+    </div><hr>
+    <div class='msg' *ngIf="Zero">
+        <p>{{Message}}</p>
+      </div> 
+      <app-loader *ngIf="isLoader"></app-loader>
+    <div class="accounts-list" *ngIf="hasService">
+        <div class="title" style="display: flex;">
+               <h6>ACCOUNT NUMBER : {{servicesResponse.AccountNumber}}</h6>
+        </div>
+        <div class="my-row" >
+            <div class="my-col key">
+                NET BANKING
+            </div>
+            <div class="my-col value">
+                <span [ngClass]="servicesResponse.NetBanking?'active':'not-active'">{{servicesResponse.NetBanking?'Active':'Not Active'}}</span>
+            </div>
+            <div class="my-col value">
+                <label class="switch" (click)="toggleButton('NETBANKING',servicesResponse.NetBanking)">
+                    <input type="checkbox" [checked]="servicesResponse.NetBanking" />
+                    <span class="slider round"></span>
+                  </label> 
+            </div>
+        </div>
+        <div class="my-row">
+            <div class="my-col key">
+                CARD TRANSACTIONS
+           </div>
+           <div class="my-col value">
+            <span [ngClass]="servicesResponse.CardTransactions?'active':'not-active'">{{servicesResponse.CardTransactions?'Active':'Not Active'}}</span>
+           </div>
+           <div class="my-col value">
+               <label class="switch" (click)="toggleButton('CARDTRNSACTION',servicesResponse.CardTransactions)">
+                   <input type="checkbox" [checked]="servicesResponse.CardTransactions" />
+                   <span class="slider round"></span>
+                 </label> 
+           </div>
+        </div>
+        <div class="my-row">
+            <div class="my-col key">
+                MOBILE BANKING
+           </div>
+           <div class="my-col value">
+            <span [ngClass]="servicesResponse.MobileBanking?'active':'not-active'">{{servicesResponse.MobileBanking?'Active':'Not Active'}}</span>
+           </div>
+           <div class="my-col value">
+               <label class="switch" (click)="toggleButton('MOBILEBANKING',servicesResponse.MobileBanking)">
+                <input type="checkbox" [checked]="servicesResponse.MobileBanking" />
+                <span class="slider round"></span>
+              </label> 
+         </div>
+        </div>
+        </div>
+</div>
 </div>
 </div>

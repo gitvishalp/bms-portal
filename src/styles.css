@@ -13,7 +13,7 @@
     overflow: auto;
     height: 500px;
     margin-top: 20px;
-    margin-left:50px
+    margin-left:60px
 }
 .contain {
     --bs-gutter-x: 1.5rem;
@@ -44,7 +44,7 @@
 .ico-btn{
     border: none;
     border-radius: 5px;
-    padding: 10px;
+    padding: 5px;
     background-color: #ECECEB;
     color: #0593BC;
     font-weight: bold;
