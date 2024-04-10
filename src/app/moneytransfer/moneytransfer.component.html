@@ -1,0 +1,44 @@
+<app-header></app-header>
+<div class="contain">
+    <div class="main-content">
+        <div class="my-accounts">
+            <app-loader *ngIf="isLoader"></app-loader>
+            <div class="head">
+                <h3><i class="bi bi-arrow-up-right-circle-fill"></i> Money Transfer</h3>
+            </div>
+            <hr>
+            <div class="accounts-list">
+                <div class="transfer-box">
+                   <form #trForm="ngForm" (ngSubmit)="moneyTransfer(trForm.value)">
+                    <div class="input-group mb-3"> 
+                        <span class="input-group-text">Transfer From</span> 
+                        <select class="form-select" id="sel-Acc" aria-label="Default select example" name="AccountNumber" ngModel>
+                            <option value="" [selected]="">--SELECT ACCOUNT--</option>
+                            <option *ngFor="let a of accounts" value={{a.AccountNumber}}>{{a.AccountNumber}}</option>
+                        </select>
+                    </div>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">&#8377;</span>
+                        <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)" name="Amount" ngModel>
+                        <span class="input-group-text">.00</span>
+                    </div>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Transfer To</span>
+                        <input type="text" class="form-control" #toAccc [readOnly]="beneficiary"  name="ToAccountNumber" [(ngModel)]="ToAccountNumber.ToAccountNumber">
+                        <button class="btn btn-outline-secondary" type="button" id="button-addon2" (click)="searchBeneficiary(toAccc.value)">Search</button>
+                     </div>
+                    <div class="input" *ngIf="found">
+                       <span class="propic voilet">{{benef.BeneficiaryFirstName.charAt(0)}} {{benef.BeneficiaryLastName.charAt(0)}}</span> <span class="details">{{benef.BeneficiaryFirstName}} {{benef.BeneficiaryLastName}}</span>
+                    </div>
+                    <div class="input-group mb-3">
+                        <button class="btn btn-success" type="submit" >Send Money</button>
+                     </div>
+                   </form> 
+                </div>
+            </div>
+            <div class='msg' *ngIf="isZero">
+                <p>{{Message}}</p>
+            </div>
+        </div>
+    </div>
+</div>

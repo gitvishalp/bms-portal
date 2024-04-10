@@ -1,6 +1,45 @@
 <app-header></app-header>
 <div class="contain">
-<div class="main-content">
-<p>cards works!</p>
-</div>
+    <div class="main-content">
+        <div class="my-accounts">
+            <app-loader *ngIf="isLoader"></app-loader>
+            <div class="head">
+                <h3><i class="bi bi-credit-card-fill"></i> Cards</h3>
+                <button class="btn" routerLink="/apply-card"><i class="bi bi-credit-card-fill"></i> Apply For Card</button>
+            </div>
+            <hr>
+            <div class="accounts-list">
+                <div class="card" *ngFor="let c of cardResponse">
+                    <div class="inner">
+                        <div [ngClass]="c.CardType=='DEBIT'?'front ok':'front nok'">
+                            <div class="logo">
+                                <img src="assets/logo2.png" alt="Bank Logo" width="100"><span>BMS</span>
+                            </div> 
+                            <img class="chip" src="assets/chip.png" alt="Chip" width="50">
+                            <div class="card-number">{{c.CardNumber}}</div>
+                            <div class="card-holder">{{c.HolderName}}</div>
+                            <div class="validity">Valid Thru: {{c.ExpiryDate}}</div>
+                            <div class="type"><i>{{c.CardType}}</i></div>
+                        </div>
+                        <div [ngClass]="c.CardType=='DEBIT'?'back ok':'back nok'">
+                            <div class="strip"></div>
+                            <div class="sensitive">
+                                <p>PIN:</p><p style="font-weight: bold;">{{text=='SHOW'?'****':c.Pin}}</p>
+                            </div>
+                            <div class="sensitive">
+                                <p>CVV:</p><p style="font-weight: bold;">{{text=='SHOW'?'***':c.Cvv}}</p>
+                                <div class="button">
+                                    <button class="show" (click)="clickView()">{{text}}</button>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class='msg' *ngIf="isZero">
+                <p>{{Message}}</p>
+            </div>
+        </div>
+    </div>
 </div>

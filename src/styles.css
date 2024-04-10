@@ -1,20 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
 
-.success{
+.success {
     margin-top: 10px;
     color: green;
 }
 
-.fail{
+.fail {
     margin-top: 10px;
     color: red;
 }
-.main-content{
+
+.main-content {
     overflow: auto;
     height: 500px;
     margin-top: 20px;
-    margin-left:60px
+    margin-left: 100px
 }
+
 .contain {
     --bs-gutter-x: 1.5rem;
     --bs-gutter-y: 0;
@@ -25,23 +27,27 @@
     margin-right: auto;
 }
 
-.my-row{
+.my-row {
     margin-top: 20px;
     display: flex;
 }
-.my-col{
+
+.my-col {
     padding: 10px;
     width: 100%;
 }
-.key{
+
+.key {
     width: 40%;
     color: #0593BC;
     background-color: #dbdbd9;
 }
-.value{
+
+.value {
     background-color: #ECECEB;
 }
-.ico-btn{
+
+.ico-btn {
     border: none;
     border-radius: 5px;
     padding: 5px;
@@ -49,9 +55,10 @@
     color: #0593BC;
     font-weight: bold;
 }
+
 @media (min-width:576px) {
 
-    .contain{
+    .contain {
         max-width: 540px
     }
 }
@@ -72,19 +79,19 @@
 
 @media (min-width:1200px) {
 
-    .contain{
+    .contain {
         max-width: 1140px
     }
 }
 
 @media (min-width:1400px) {
 
-    .contain{
+    .contain {
         max-width: 1320px
     }
 }
 
-.msg{
+.msg {
     font-weight: bold;
     text-align: center;
     padding: 20px;

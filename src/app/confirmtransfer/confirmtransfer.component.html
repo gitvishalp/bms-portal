@@ -1,0 +1,36 @@
+<app-header></app-header>
+<div class="contain">
+    <div class="main-content">
+        <div class="my-accounts">
+            <app-loader *ngIf="isLoader"></app-loader>
+            <div class="head">
+                <h3><i class="bi bi-shield-check"></i> Confirm OTP</h3>
+            </div>
+            <hr>
+            <div class="accounts-list">
+                <div class="transfer-box">
+                   <form #trForm="ngForm" (ngSubmit)="confirmTransfer(trForm.value)">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">Transaction Id</span>
+                        <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)" [value]="transactionId" [readOnly]="true">
+                    </div>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">OTP</span>
+                        <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)" name="Otp" ngModel>
+                    </div>
+                    <div class="timer" style="text-align: center;">
+                        <span style="color:#0593BC;">OTP expired in</span>
+                        <p style="color: rgb(170, 0, 0);margin-left: 5px;">{{ minutes }}:{{ seconds }}</p>
+                    </div>  
+                    <div class="input-group mb-3">
+                        <button class="btn btn-success" type="submit" >Confirm</button>
+                     </div>
+                   </form> 
+                </div>
+            </div>
+            <div class='msg' *ngIf="isZero">
+                <p>{{Message}}</p>
+            </div>
+        </div>
+    </div>
+</div>

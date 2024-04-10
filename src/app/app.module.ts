@@ -26,6 +26,9 @@ import { DocumentsComponent } from './documents/documents.component';
 import { LoaderComponent } from './loader/loader.component';
 import { BeneficiaryComponent } from './beneficiary/beneficiary.component';
 import { AddbeneficiaryComponent } from './addbeneficiary/addbeneficiary.component';
+import { ApplycardComponent } from './applycard/applycard.component';
+import { MoneytransferComponent } from './moneytransfer/moneytransfer.component';
+import { ConfirmtransferComponent } from './confirmtransfer/confirmtransfer.component';
 
 @NgModule({
   declarations: [
@@ -50,7 +53,10 @@ import { AddbeneficiaryComponent } from './addbeneficiary/addbeneficiary.compone
     DocumentsComponent,
     LoaderComponent,
     BeneficiaryComponent,
-    AddbeneficiaryComponent
+    AddbeneficiaryComponent,
+    ApplycardComponent,
+    MoneytransferComponent,
+    ConfirmtransferComponent
   ],
   imports: [
     BrowserModule,

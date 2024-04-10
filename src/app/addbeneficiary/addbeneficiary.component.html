@@ -1,48 +1,54 @@
 <app-header></app-header>
 <div class="contain">
-<div class="main-content">
-<div class="my-accounts">
-    <app-loader *ngIf="isLoader"></app-loader>
-    <div class="head">
-        <h3><i class="bi bi-person-add"></i> Add Beneficiary</h3>
-    </div><hr>
-    <div class="accounts-list">
-        <div class="title">
-            <form #searchForm="ngForm" (ngSubmit)="search(searchForm.value)" style="display: flex;">
-                <div class="input">
-                    <label for="inputText" style="margin-top: 5px;">Search By </label>
+    <div class="main-content">
+        <div class="my-accounts">
+            <app-loader *ngIf="isLoader"></app-loader>
+            <div class="head">
+                <h3><i class="bi bi-person-add"></i> Add Beneficiary</h3>
+            </div>
+            <hr>
+            <div class="accounts-list">
+                <div class="title">
+                    <form #searchForm="ngForm" (ngSubmit)="search(searchForm.value)" style="display: flex;">
+                        <div class="input">
+                            <label for="inputText" style="margin-top: 5px;">Search By </label>
+                        </div>
+                        <div class="input">
+                            <select class="form-select" aria-label="Default select example" name="SearchBy" ngModel>
+                                <option selected>--SEARCH BY--</option>
+                                <option value="PHONE">Phone Number</option>
+                                <option value="ACCOUNT">Account Number</option>
+                            </select>
+                        </div>
+                        <div class="input">
+                            <input type="text" class="form-control" id="inputText" name="value" ngModel>
+                        </div>
+                        <div class="input">
+                            <button type="submit" class="btn btn-primary mb-3">Search</button>
+                        </div>
+                    </form>
                 </div>
-                <div class="input">
-                    <select class="form-select" aria-label="Default select example" name="SearchBy" ngModel>
-                        <option selected>--SEARCH BY--</option>
-                        <option value="PHONE">Phone Number</option>
-                        <option value="ACCOUNT">Account Number</option>
-                      </select>
-                </div>
-               <div class="input">
-                <input type="text" class="form-control" id="inputText" name="value" ngModel>
-               </div>
-               <div class="input">
-                  <button type="submit" class="btn btn-primary mb-3">Search</button>
-               </div>
-            </form>
-        </div>
-        </div>
-        <div class='msg' *ngIf="isZero">
-            <p>{{Message}}</p>
-          </div> 
+            </div>
+            <div class='msg' *ngIf="isZero">
+                <p>{{Message}}</p>
+            </div>
             <div class="Beneficiary" *ngFor="let b of beneficiary">
                 <table style="width: 100%;">
                     <tr>
-                        <td><span [ngClass]="b.BeneficiaryAccountNumber.charAt(11)=='0'?'propic voilet':b.BeneficiaryAccountNumber.charAt(11)=='8'?'propic green':b.BeneficiaryAccountNumber.charAt(11)=='6'?'propic orange':'propic blue'">
-                        {{b.BeneficiaryFirstName.charAt(0)}}{{b.BeneficiaryLastName.charAt(0)}}</span></td>
-                        <th>Account Number : </th><td>{{b.BeneficiaryAccountNumber}}</td>
-                        <th>Beneficiary Name: </th><td> {{b.BeneficiaryFirstName}} {{b.BeneficiaryLastName}}</td>
-                        <th>AccountType : </th><td>  {{b.AccountType}}</td>
+                        <td>
+                            <span
+                                [ngClass]="b.BeneficiaryAccountNumber.charAt(11)=='9'?'propic voilet':b.BeneficiaryAccountNumber.charAt(11)=='3'?'propic green':b.BeneficiaryAccountNumber.charAt(11)=='5'?'propic orange':'propic blue'">
+                                {{b.BeneficiaryFirstName.charAt(0)}}{{b.BeneficiaryLastName.charAt(0)}}</span></td>
+                        <th>Account Number : </th>
+                        <td>{{b.BeneficiaryAccountNumber}}</td>
+                        <th>Beneficiary Name: </th>
+                        <td> {{b.BeneficiaryFirstName}} {{b.BeneficiaryLastName}}</td>
+                        <th>AccountType : </th>
+                        <td> {{b.AccountType}}</td>
                         <td><button class="btn" (click)="addBeneficiary(b.BeneficiaryAccountNumber)">+ Add</button></td>
                     </tr>
                 </table>
-            </div>         
-</div>
-</div>
+            </div>
+        </div>
+    </div>
 </div>

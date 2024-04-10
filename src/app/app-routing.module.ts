@@ -19,6 +19,9 @@ import { UploadDocumentComponent } from './upload-document/upload-document.compo
 import { DocumentsComponent } from './documents/documents.component';
 import { BeneficiaryComponent } from './beneficiary/beneficiary.component';
 import { AddbeneficiaryComponent } from './addbeneficiary/addbeneficiary.component';
+import { ApplycardComponent } from './applycard/applycard.component';
+import { MoneytransferComponent } from './moneytransfer/moneytransfer.component';
+import { ConfirmtransferComponent } from './confirmtransfer/confirmtransfer.component';
 
 const routes: Routes = [
   {path:'',redirectTo:'login',pathMatch:'full'},
@@ -40,7 +43,10 @@ const routes: Routes = [
   {path:'upload-document',component:UploadDocumentComponent},
   {path:'document',component:DocumentsComponent},
   {path:'beneficiary', component:BeneficiaryComponent},
-  {path:'add-beneficiary',component:AddbeneficiaryComponent}
+  {path:'add-beneficiary',component:AddbeneficiaryComponent},
+  {path:'apply-card',component:ApplycardComponent},
+  {path:'transfer',component:MoneytransferComponent},
+  {path:'confirm-transfer',component:ConfirmtransferComponent}
 ];
 
 @NgModule({

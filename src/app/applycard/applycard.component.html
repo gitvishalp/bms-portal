@@ -1,0 +1,48 @@
+<app-header></app-header>
+<div class="contain">
+    <div class="main-content">
+        <div class="my-accounts">
+            <app-loader *ngIf="isLoader"></app-loader>
+            <div class="head">
+                <h3><i class="bi bi-credit-card-fill"></i> Apply for Card</h3>
+            </div>
+            <hr>
+            <div class="accounts-list">
+                <div class="title">
+                    <form #createForm="ngForm" (ngSubmit)="create(createForm.value)" style="display: flex;">
+                        <div class="input">  
+                            <select class="form-select" id="sel-Acc" aria-label="Default select example" name="AccountNumber" ngModel>
+                                <option value="" [selected]="">--SELECT ACCOUNT--</option>
+                                <option *ngFor="let a of accounts" value={{a.AccountNumber}}>{{a.AccountNumber}}</option>
+                            </select>
+                        </div>
+                        <div class="input">  
+                            <select class="form-select" id="sel-card" aria-label="Default select example" name="CardType" ngModel>
+                                <option value="" [selected]="">--SELECT CARD TYPE--</option>
+                                <option value="CREDIT">CREDIT CARD</option>
+                                <option value="DEBIT">DEBIT CARD</option>
+                            </select>
+                        </div>
+                        <div class="input">
+                            <button type="submit" class="btn btn-primary mb-3">Apply</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class='msg' *ngIf="isZero">
+                <p>{{Message}}</p>
+            </div>
+            <div class="card-details" *ngIf="isSuccess">
+                <table>
+                    <tr><th colspan="2" style="text-align: center;">Card Details</th><hr></tr>
+                   <tr><th>Card Id:</th><td>{{cardResponse.CardId}}</td></tr>
+                   <tr><th>Card Number:</th><td>{{cardResponse.CardNumber}}</td></tr>
+                   <tr><th>Card Holder:</th><td>{{cardResponse.HolderName}}</td></tr>
+                   <tr><th>Card Type:</th><td>{{cardResponse.CardType}}</td></tr>
+                   <tr><th>Status:</th><td>{{cardResponse.CardStatus}}</td></tr>
+                   <tr><td colspan="2">*Additional and sensitive details can be see in card section*</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

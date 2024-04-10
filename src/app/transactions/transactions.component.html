@@ -1,6 +1,43 @@
 <app-header></app-header>
 <div class="contain">
+    <div class="head" style="margin-left: 100px;margin-top: 20px;">
+        <h3><i class="bi bi-arrow-left-right"></i> Transactions</h3><hr>
+    </div>
 <div class="main-content">
-<p>transactions works!</p>
+    <app-loader *ngIf="isLoader"></app-loader>
+  <div class="transactions">
+    <div class="transactions-list">
+        <table>
+            <tr>
+                <th>TRANSACTIONS ID</th>
+                <th>TRANSACTIONS NUMBER</th>
+                <th>TRANSACTIONS TYPE</th>
+                <th>ACCOUNT NUMBER</th>
+                <th>REF ACCOUNT NUMBER</th>
+                <th>AMOUNT</th>
+                <th>CR/DR</th>
+                <th>STATUS</th>
+                <th>DESCRIPTION</th>
+                <Th>DATE</Th></tr>
+            
+           <tr *ngFor="let t of transactions">
+            <td>{{t.TransactionId}}</td>
+            <td>{{t.TransactionNumber}}</td>
+            <td>{{t.TransactionType}}</td>
+            <td>{{t.AccountNumber}}</td>
+            <td>{{t.RefAccountNumber}}</td>
+            <td>{{t.Amount}}</td>
+            <td [ngClass]="t.Indicator=='DEBIT'?'red':'green'">{{t.Indicator}}</td>
+            <td>{{t.Status}}</td>
+            <td>{{t.Description}}</td>
+            <td>{{t.TransactionDate}}</td>
+           </tr>
+         
+    </table>
+    </div>
+    <div class='msg' *ngIf="isZero">
+        <p>{{Message}}</p>
+    </div>
+  </div>
 </div>
 </div>

@@ -38,7 +38,7 @@ export class BeneficiaryComponent implements OnInit{
         })
       }
   }
-  sendMoney(){
-    alert('money sent!')
+  sendMoney(accountNumber:any){
+    this.router.navigate(['/transfer'],{queryParams:{acn:accountNumber}});
   }
 }
