@@ -71,13 +71,13 @@ confirmTransfer(formData:{Otp:String, TransactionId:String}){
       setTimeout(()=>{
       this.transactionResponse = m.Data;
       this.isLoader=false;
-      alert("Rs. "+this.transactionResponse.Amount + " Sent to " + this.transactionResponse.RefAccountNumber);
-      this.router.navigate(['/transactions'])
+      this.router.navigate(['/plXgfsryHbHGtdfrmks'],{queryParams:{pm:'true',am:this.transactionResponse.Amount,
+      trn:this.transactionResponse.TransactionNumber}});
       },1000)
     }else{
       setTimeout(()=>{
         this.isLoader=false;
-        alert(m.Message);
+        this.router.navigate(['/plXgfsryHbHGtdfrmks'],{queryParams:{pm:'false',am:null,trn:null}});
       },1000)
     }
     })

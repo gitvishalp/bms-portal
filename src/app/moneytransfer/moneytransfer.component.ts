@@ -18,6 +18,7 @@ export class MoneytransferComponent implements OnInit {
   findBeneficiary:any=[];
   benef:any={}
   accounts:any=[]
+  ary:any=[]
   query:any=''
   constructor(private router:Router, private route:ActivatedRoute, private userService:UserserviceService){}
 
@@ -39,8 +40,14 @@ export class MoneytransferComponent implements OnInit {
     this.userService.getAllAccounts().subscribe((m:any)=>{
       if(m.Status==200){
         this.accounts = m.Data;
+        this.ary = this.accounts;
+        if(this.ary.length===0){
+          this.isZero=true;
+         this.Message='You dont have any account to money transfer';
+        }
       }else{
-        alert(m.Message);
+         this.isZero=true;
+         this.Message='You dont have any account to money transfer';
       }
     })
   }

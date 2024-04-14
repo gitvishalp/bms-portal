@@ -7,7 +7,7 @@
                 <h3><i class="bi bi-arrow-up-right-circle-fill"></i> Money Transfer</h3>
             </div>
             <hr>
-            <div class="accounts-list">
+            <div class="accounts-list" *ngIf="!isZero">
                 <div class="transfer-box">
                    <form #trForm="ngForm" (ngSubmit)="moneyTransfer(trForm.value)">
                     <div class="input-group mb-3"> 

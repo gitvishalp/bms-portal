@@ -39,7 +39,10 @@ resetPassword(formData:{NewPassword:String, ConfirmPassword:String}){
         }
       })
    }else{
-    this.Message='Confirm Password should be same!'
+    setTimeout(()=>{                           
+      this.isLoader=false
+      this.Message='Confirm Password should be same!'
+      }, 1000);
    }
 }
 }

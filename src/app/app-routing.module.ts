@@ -22,6 +22,7 @@ import { AddbeneficiaryComponent } from './addbeneficiary/addbeneficiary.compone
 import { ApplycardComponent } from './applycard/applycard.component';
 import { MoneytransferComponent } from './moneytransfer/moneytransfer.component';
 import { ConfirmtransferComponent } from './confirmtransfer/confirmtransfer.component';
+import { PaymentloaderComponent } from './paymentloader/paymentloader.component';
 
 const routes: Routes = [
   {path:'',redirectTo:'login',pathMatch:'full'},
@@ -46,7 +47,8 @@ const routes: Routes = [
   {path:'add-beneficiary',component:AddbeneficiaryComponent},
   {path:'apply-card',component:ApplycardComponent},
   {path:'transfer',component:MoneytransferComponent},
-  {path:'confirm-transfer',component:ConfirmtransferComponent}
+  {path:'confirm-transfer',component:ConfirmtransferComponent},
+  {path:'plXgfsryHbHGtdfrmks', component:PaymentloaderComponent}
 ];
 
 @NgModule({

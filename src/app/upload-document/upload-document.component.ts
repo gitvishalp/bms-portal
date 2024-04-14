@@ -100,6 +100,9 @@ export class UploadDocumentComponent implements OnInit{
         this.isLoader=false;
         }, 1000);
     } else {
+      setTimeout(()=>{                           
+        this.isLoader=false;
+        }, 1000);
       console.error('Signature pad not initialized.');
     }
   }
@@ -159,6 +162,7 @@ export class UploadDocumentComponent implements OnInit{
           }, 1000);
       }else{
         setTimeout(()=>{
+          this.isLoader=false;
           this.Message=m.Message;
         },1000)
       }

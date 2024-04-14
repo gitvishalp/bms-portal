@@ -1,0 +1,9 @@
+<div class="loader-container" [ngClass]="{'success': isSuccess, 'error': !isSuccess}">
+    <div class="loader" *ngIf="!isSuccess && !isError"></div>
+    <div class="checkmark" *ngIf="isSuccess"><span class="mark s">✓</span> 
+      <h6>Transfer of &#8377; {{am}}.00 Successfull!</h6>
+      <h6>Transaction Number: {{trn}}</h6>
+      <button class="boton" (click)="navigate()">Close</button>
+    </div>
+    <div class="cross" *ngIf="isError"><span class="mark f">✕</span> <h6>Money Transfer Failed!</h6></div>
+  </div>
